@@ -1,11 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AlimVideoEditz | Creative Studio</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -15,7 +16,9 @@ header{min-height:75px;display:flex;align-items:center;justify-content:space-bet
 .logo span{color:#777}
 nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 nav a{color:#222;text-decoration:none;font-size:14px;font-weight:600}
-button,.btn{display:inline-block;background:#111;color:white;padding:14px 22px;border:0;text-decoration:none;font-weight:bold;cursor:pointer;border-radius:3px}
+button,.btn{display:inline-block;background:#111;color:white;padding:14px 22px;border:0;text-decoration:none;font-weight:bold;cursor:pointer;border-radius:3px;transition:.2s}
+button:hover,.btn:hover{background:#444;transform:translateY(-2px)}
+button:active,.btn:active,.tool:active{transform:scale(.97)}
 .hero{padding:110px 8% 100px;min-height:570px;display:flex;flex-direction:column;justify-content:center}
 .tag,.section-tag{font-size:12px;letter-spacing:3px;font-weight:bold;color:#888;margin-bottom:25px}
 .hero h1{font-size:clamp(48px,8vw,90px);line-height:.98;letter-spacing:-5px;max-width:850px}
@@ -26,7 +29,8 @@ h2{font-size:clamp(34px,5vw,55px);letter-spacing:-2px;margin-bottom:22px}
 .intro{color:#666;line-height:1.8;max-width:650px;font-size:17px}
 .tools{background:#f7f7f7}
 .grid,.team{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}
-.tool{background:white;padding:30px 24px;min-height:180px;border:1px solid #eee}
+.tool{background:white;padding:30px 24px;min-height:180px;border:1px solid #eee;display:block;color:inherit;text-decoration:none;cursor:pointer;transition:.2s;touch-action:manipulation}
+.tool:hover{border-color:#111;transform:translateY(-4px);box-shadow:0 8px 25px #0000000d}
 .tool h3{font-size:21px;margin:25px 0 10px}
 .tool p{color:#777;font-size:14px;line-height:1.6}
 .member{border:1px solid #eee;padding:25px;font-size:18px;font-weight:bold}
@@ -40,6 +44,7 @@ h2{font-size:clamp(34px,5vw,55px);letter-spacing:-2px;margin-bottom:22px}
 #message{margin-top:15px;font-size:14px;line-height:1.6}
 #userInfo{margin-top:15px;line-height:2}
 footer{padding:30px 8%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#777;font-size:13px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:14px 22px;border-radius:6px;z-index:100;display:none;max-width:90%;text-align:center;box-shadow:0 5px 20px #0003}
 @media(max-width:700px){
 header{padding:15px 5%}
 nav{gap:13px}
@@ -52,6 +57,7 @@ footer{padding:25px 6%}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -89,6 +95,7 @@ footer{padding:25px 6%}
 </section>
 
 <main>
+
 <div class="hero" id="home">
 <div class="tag">INDEPENDENT CREATIVE STUDIO</div>
 <h1>CREATE.<br>EDIT.<br><span>INSPIRE.</span></h1>
@@ -100,6 +107,7 @@ footer{padding:25px 6%}
 <div class="section-tag">WHO WE ARE</div>
 <h2>About Our Team.</h2>
 <p class="intro">Great things begin with a dream, but great achievements happen when friends work together. We are a team of five friends with one vision: to turn creativity into reality. We believe in learning together, growing together and creating something meaningful.</p>
+
 <div class="team">
 <div class="member">Alim Rajput<span>Founder & Creator</span></div>
 <div class="member">Arbaz Khan<span>Team Member</span></div>
@@ -111,19 +119,47 @@ footer{padding:25px 6%}
 
 <section class="tools" id="tools">
 <div class="section-tag">WHAT WE CREATE</div>
-<a class="tool" href="editor.html" style="display:block;color:inherit;text-decoration:none;cursor:pointer">
-<small>06 / EDITING</small>
-<h3>Video Editing</h3>
-<p>Explore video editing resources and ideas.</p>
-</a>
-<p class="intro">Creative possibilities start here. Discover the tools we are building for video creators.</p>
+<h2>Explore Our Tools.</h2>
+<p class="intro">Tap any tool to explore it. More creative tools are coming soon.</p>
+
 <div class="grid">
-<div class="tool"><small>01 / VIDEO</small><h3>Text to Video</h3><p>Turn written ideas into video concepts.</p></div>
-<div class="tool"><small>02 / VIDEO</small><h3>Image to Video</h3><p>Bring your still images to life.</p></div>
-<div class="tool"><small>03 / AUDIO</small><h3>Hindi Voiceover</h3><p>Create voiceover content for your videos.</p></div>
-<div class="tool"><small>04 / WRITING</small><h3>AI Script Writer</h3><p>Build scripts for your next creative project.</p></div>
-<div class="tool"><small>05 / DESIGN</small><h3>Thumbnail Maker</h3><p>Design eye-catching video thumbnails.</p></div>
-<div class="tool"><small>06 / EDITING</small><h3>Video Editing</h3><p>Explore video editing resources and ideas.</p></div>
+
+<a class="tool" href="editor.html">
+<small>01 / EDITING</small>
+<h3>Video Editing</h3>
+<p>Open your video editor and start editing.</p>
+</a>
+
+<a class="tool" href="javascript:void(0)" onclick="comingSoon('Text to Video')">
+<small>02 / VIDEO</small>
+<h3>Text to Video</h3>
+<p>Turn written ideas into video concepts.</p>
+</a>
+
+<a class="tool" href="javascript:void(0)" onclick="comingSoon('Image to Video')">
+<small>03 / VIDEO</small>
+<h3>Image to Video</h3>
+<p>Bring your still images to life.</p>
+</a>
+
+<a class="tool" href="javascript:void(0)" onclick="comingSoon('Hindi Voiceover')">
+<small>04 / AUDIO</small>
+<h3>Hindi Voiceover</h3>
+<p>Create voiceover content for your videos.</p>
+</a>
+
+<a class="tool" href="javascript:void(0)" onclick="comingSoon('AI Script Writer')">
+<small>05 / WRITING</small>
+<h3>AI Script Writer</h3>
+<p>Build scripts for your next creative project.</p>
+</a>
+
+<a class="tool" href="javascript:void(0)" onclick="comingSoon('Thumbnail Maker')">
+<small>06 / DESIGN</small>
+<h3>Thumbnail Maker</h3>
+<p>Design eye-catching video thumbnails.</p>
+</a>
+
 </div>
 </section>
 
@@ -133,6 +169,7 @@ footer{padding:25px 6%}
 <p>Let's create something amazing together.</p>
 <a class="btn" href="mailto:hello@alimvideoeditz.com">CONTACT US ↗</a>
 </section>
+
 </main>
 
 <footer>
@@ -141,117 +178,160 @@ footer{padding:25px 6%}
 <span>One Team. One Dream. Unlimited Creativity.</span>
 </footer>
 
+<div id="toast" role="status"></div>
+
 <script>
 const SUPABASE_URL = "https://sjssiubtbokwlzvtsbfq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_KI6j-SgGM0zfi-Eb-nWS1g_UG-nha6i";
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
 function showAccount(){
-  document.getElementById("account").style.display="block";
-  document.getElementById("account").scrollIntoView({behavior:"smooth"});
+document.getElementById("account").style.display="block";
+document.getElementById("account").scrollIntoView({behavior:"smooth"});
 }
 
 function showMessage(message){
-  document.getElementById("message").textContent=message;
+document.getElementById("message").textContent=message;
+}
+
+function comingSoon(toolName){
+const toast=document.getElementById("toast");
+toast.textContent=toolName+" is coming soon!";
+toast.style.display="block";
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>{
+toast.style.display="none";
+},2500);
 }
 
 async function signup(){
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
 
-  if(!email || password.length<8){
-    showMessage("Enter a valid email and password of at least 8 characters.");
-    return;
-  }
+if(!email || password.length<8){
+showMessage("Enter a valid email and password of at least 8 characters.");
+return;
+}
 
-  showMessage("Creating your account...");
+showMessage("Creating your account...");
 
-  const {data,error}=await supabaseClient.auth.signUp({
-    email,
-    password
-  });
+const {data,error}=await supabaseClient.auth.signUp({
+email,
+password
+});
 
-  if(error){
-    showMessage(error.message);
-    return;
-  }
+if(error){
+showMessage(error.message);
+return;
+}
 
-  if(data.session){
-    showMessage("Account created successfully!");
-    await loadUser();
-  }else{
-    showMessage("Signup successful! Please verify your email, then login.");
-  }
+if(data.session){
+showMessage("Account created successfully!");
+await loadUser();
+}else{
+showMessage("Signup successful! Please verify your email, then login.");
+}
 }
 
 async function login(){
-  const email=document.getElementById("email").value.trim();
-  const password=document.getElementById("password").value;
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
 
-  showMessage("Logging in...");
+if(!email || !password){
+showMessage("Please enter your email and password.");
+return;
+}
 
-  const {data,error}=await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+showMessage("Logging in...");
 
-  if(error){
-    showMessage(error.message);
-    return;
-  }
+const {data,error}=await supabaseClient.auth.signInWithPassword({
+email,
+password
+});
 
-  showMessage("Login successful!");
-  await loadUser();
+if(error){
+showMessage(error.message);
+return;
+}
+
+showMessage("Login successful!");
+await loadUser();
+}
+
+async function showForgotPassword(){
+const email=document.getElementById("email").value.trim();
+
+if(!email){
+showMessage("Please enter your email first.");
+return;
+}
+
+showMessage("Sending password reset email...");
+
+const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+redirectTo:window.location.origin+window.location.pathname
+});
+
+if(error){
+showMessage(error.message);
+return;
+}
+
+showMessage("Password reset email sent. Please check your inbox.");
 }
 
 async function loadUser(){
-  const {data:{user}}=await supabaseClient.auth.getUser();
+const {data:{user}}=await supabaseClient.auth.getUser();
 
-  if(!user) return;
+if(!user)return;
 
-  document.getElementById("authForm").style.display="none";
-  document.getElementById("userInfo").style.display="block";
-  document.getElementById("formTitle").textContent="My Account";
-  document.getElementById("userEmail").textContent="Email: "+user.email;
-  document.getElementById("loginButton").textContent="My Account";
+document.getElementById("authForm").style.display="none";
+document.getElementById("userInfo").style.display="block";
+document.getElementById("formTitle").textContent="My Account";
+document.getElementById("userEmail").textContent="Email: "+user.email;
+document.getElementById("loginButton").textContent="My Account";
 
-  const {data,error}=await supabaseClient
-    .from("user_credits")
-    .select("credits")
-    .eq("user_id",user.id)
-    .maybeSingle();
+const {data,error}=await supabaseClient
+.from("user_credits")
+.select("credits")
+.eq("user_id",user.id)
+.maybeSingle();
 
-  document.getElementById("credits").textContent=
-    error ? "Unable to load" : data ? data.credits : "Pending";
+document.getElementById("credits").textContent=
+error ? "Unable to load" : data ? data.credits : "Pending";
 }
 
 async function logout(){
-  const {error}=await supabaseClient.auth.signOut();
+const {error}=await supabaseClient.auth.signOut();
 
-  if(error){
-    showMessage(error.message);
-    return;
-  }
+if(error){
+showMessage(error.message);
+return;
+}
 
-  document.getElementById("authForm").style.display="block";
-  document.getElementById("userInfo").style.display="none";
-  document.getElementById("formTitle").textContent="Welcome!";
-  document.getElementById("loginButton").textContent="Login / Signup";
-  document.getElementById("email").value="";
-  document.getElementById("password").value="";
-  showMessage("Logged out successfully.");
+document.getElementById("authForm").style.display="block";
+document.getElementById("userInfo").style.display="none";
+document.getElementById("formTitle").textContent="Welcome!";
+document.getElementById("loginButton").textContent="Login / Signup";
+document.getElementById("email").value="";
+document.getElementById("password").value="";
+showMessage("Logged out successfully.");
 }
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
-  if(session){
-    setTimeout(loadUser,0);
-  }
+if(session){
+setTimeout(loadUser,0);
+}
 });
+
+// Check existing login when page opens
+loadUser();
 </script>
 
 </body>
 </html>
+
