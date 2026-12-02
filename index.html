@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlimVideoEditz</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d1b;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#111a30;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#60a5fa;font-size:21px;font-weight:bold}
+.hero{text-align:center;padding:65px 15px}
+h1{font-size:36px;margin-bottom:15px}
+h1 span{color:#3b82f6}
+p{color:#b8c4d8;line-height:1.6}
+.container{max-width:800px;margin:auto;padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:#151f36;border:1px solid #273653;padding:25px 10px;border-radius:15px;text-align:center}
+.card .icon{font-size:35px}
+.card h3{margin:12px 0}
+.editor{background:#151f36;padding:20px;border-radius:15px;margin-top:25px}
+input,textarea{width:100%;padding:13px;margin:12px 0;background:#0b1428;color:white;border:1px solid #334155;border-radius:8px}
+button{background:#2563eb;color:white;padding:14px;border:0;border-radius:8px;width:100%;font-size:16px}
+img{max-width:100%;max-height:300px;display:none;margin:15px auto}
+footer{text-align:center;padding:30px;color:#94a3b8}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">🎬 ALIM VIDEO EDITZ</div>
+<div>FREE VIDEO STUDIO</div>
+</header>
+
+<section class="hero">
+<h1>Create Amazing <span>Videos</span></h1>
+<p>Your creative world starts here. Create, edit and explore.</p>
+</section>
+
+<div class="container">
+
+<div class="grid">
+<div class="card"><div class="icon">🎬</div><h3>Text To Video</h3><p>Make videos from text</p></div>
+<div class="card"><div class="icon">🖼️</div><h3>Image To Video</h3><p>Animate your images</p></div>
+<div class="card"><div class="icon">🎙️</div><h3>Hindi Voice</h3><p>Create voiceovers</p></div>
+<div class="card"><div class="icon">✂️</div><h3>Video Editor</h3><p>Edit your videos</p></div>
+</div>
+
+<div class="editor">
+<h2>Image Preview Tool</h2>
+<input type="file" id="upload" accept="image/*">
+<img id="preview">
+<textarea id="caption" placeholder="Write your video title..."></textarea>
+<button onclick="showTitle()">Preview Title</button>
+<h3 id="result" style="text-align:center;margin-top:20px"></h3>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 AlimVideoEditz</p>
+<p>Create • Edit • Download</p>
+</footer>
+
+<script>
+document.getElementById("upload").onchange=function(){
+const file=this.files[0];
+if(file){
+const img=document.getElementById("preview");
+img.src=URL.createObjectURL(file);
+img.style.display="block";
+}
+};
+
+function showTitle(){
+document.getElementById("result").innerText=
+document.getElementById("caption").value || "Enter a title!";
+}
+</script>
+</body>
+</html>
