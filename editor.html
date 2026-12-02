@@ -3,147 +3,316 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AlimVideoEditz - Video Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlimVideoEditz Studio</title>
 
 <style>
-body {
-  margin: 0;
-  background: #101114;
-  color: white;
-  font-family: Arial, sans-serif;
-  padding: 15px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101116;color:white;
+ font-family:Arial,sans-serif;
 }
-
-h2 {
-  text-align: center;
-  color: #00e5a0;
+header{
+ background:#191b23;padding:15px;
+ display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;z-index:5;
 }
-
-.editor {
-  max-width: 700px;
-  margin: auto;
+.logo{color:#00e5a0;font-weight:bold;font-size:19px}
+main{max-width:1000px;margin:auto;padding:12px}
+.panel{
+ background:#1c1f29;border-radius:12px;
+ padding:14px;margin-bottom:13px;
 }
-
-.preview {
-  background: #222;
-  border-radius: 12px;
-  padding: 10px;
-  text-align: center;
+h3{font-size:15px;color:#00e5a0;margin-top:5px}
+button,select{
+ border:0;border-radius:7px;padding:11px;
+ background:#303541;color:white;
+ font-size:13px;
 }
-
-video {
-  width: 100%;
-  max-height: 350px;
-  background: black;
+button:active{background:#00bd85}
+.primary{background:#00d99a;color:#101116;font-weight:bold}
+.upload{
+ display:block;text-align:center;
+ border:2px dashed #555;border-radius:12px;
+ padding:25px;cursor:pointer;margin-bottom:12px;
 }
-
-.upload {
-  display: block;
-  margin: 15px auto;
-  padding: 12px;
-  background: #00c98b;
-  color: black;
-  border-radius: 8px;
+.upload input{display:none}
+.preview{
+ background:#050505;border-radius:10px;
+ min-height:210px;display:flex;
+ align-items:center;justify-content:center;
+ overflow:hidden;
 }
-
-input, button {
-  padding: 10px;
-  margin: 5px 0;
+video{width:100%;max-height:400px;object-fit:contain}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row button{flex:1}
+input[type=range]{width:100%;accent-color:#00e5a0}
+input[type=number]{width:75px;padding:8px}
+label{font-size:13px;color:#ccc}
+.toolgrid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:8px;
 }
-
-.controls {
-  background: #202126;
-  padding: 15px;
-  margin-top: 15px;
-  border-radius: 12px;
+.toolgrid button{min-height:55px}
+.toolgrid button.active{
+ background:#00d99a;color:#111;
 }
-
-button {
-  background: #00c98b;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: bold;
+.tabcontent{display:none}
+.tabcontent.active{display:block}
+.track{
+ background:#303541;border-radius:7px;
+ padding:12px;margin-top:8px;
+ color:#00e5a0;font-size:13px;
 }
+small{color:#aaa}
+#status{color:#aaa;font-size:12px;text-align:center}
 </style>
 </head>
 
 <body>
 
-<div class="editor">
+<header>
+ <div class="logo">AlimVideoEditz</div>
+ <button class="primary" onclick="window.location.href='index.html'">
+ Home
+ </button>
+</header>
 
-<h2>AlimVideoEditz</h2>
-<h3>Online Video Editor</h3>
+<main>
 
-<div class="preview">
-  <video id="video" controls></video>
-  <p id="status">Upload your video to start editing</p>
+<h2>Video Editing Studio</h2>
+
+<div class="panel">
+ <label class="upload">
+  <strong>＋ Choose Your Video</strong>
+  <p><small>Select video from your device</small></p>
+  <input type="file" id="file" accept="video/*">
+ </label>
+
+ <div class="preview">
+  <video id="video" playsinline controls></video>
+ </div>
+ <p id="status">Upload a video to start editing</p>
+
+ <div class="row">
+  <button onclick="playVideo()">▶ Play</button>
+  <button onclick="pauseVideo()">Ⅱ Pause</button>
+  <button onclick="resetVideo()">↺ Reset</button>
+ </div>
 </div>
 
-<input class="upload" type="file"
-accept="video/*" id="upload">
-
-<div class="controls">
-<h3>Video Controls</h3>
-
-<label>Playback Speed</label>
-<br>
-<select id="speed">
-<option value="0.5">0.5x</option>
-<option value="1" selected>1x</option>
-<option value="1.5">1.5x</option>
-<option value="2">2x</option>
-</select>
-<br><br>
-
-<label>Brightness</label>
-<input type="range" id="brightness"
-min="50" max="200" value="100">
-<br>
-
-<label>Contrast</label>
-<input type="range" id="contrast"
-min="50" max="200" value="100">
+<div class="panel">
+ <h3>Timeline</h3>
+ <div class="row">
+  <span id="current">00:00</span>
+  <span style="margin-left:auto" id="duration">00:00</span>
+ </div>
+ <input type="range" id="timeline" min="0" max="100" value="0">
+ <div class="row">
+  <label>Trim Start (seconds)</label>
+  <input type="number" id="trimStart" min="0" value="0">
+  <label>Trim End</label>
+  <input type="number" id="trimEnd" min="0" value="0">
+  <button onclick="applyTrim()">Set Range</button>
+ </div>
 </div>
 
+<div class="panel">
+ <h3>Editing Tools</h3>
+ <div class="toolgrid">
+  <button onclick="openTab('speed',this)">⚡ Speed</button>
+  <button onclick="openTab('effects',this)">✨ Effects</button>
+  <button onclick="openTab('adjust',this)">🎨 Adjust</button>
+  <button onclick="openTab('chroma',this)">🟢 Chroma Key</button>
+  <button onclick="openTab('audio',this)">🔊 Audio</button>
+  <button onclick="openTab('crop',this)">✂ Crop</button>
+ </div>
 </div>
+
+<div class="panel tabcontent" id="speed">
+ <h3>Speed Control</h3>
+ <label>Playback Speed</label>
+ <select id="speedValue" onchange="setSpeed()">
+  <option value="0.25">0.25x</option>
+  <option value="0.5">0.5x</option>
+  <option value="0.75">0.75x</option>
+  <option value="1" selected>1x Normal</option>
+  <option value="1.5">1.5x</option>
+  <option value="2">2x</option>
+  <option value="3">3x</option>
+  <option value="4">4x</option>
+ </select>
+ <p><small>Speed changes currently affect preview playback.</small></p>
+</div>
+
+<div class="panel tabcontent" id="effects">
+ <h3>Video Effects & Filters</h3>
+ <div class="toolgrid">
+  <button onclick="filter('none')">Normal</button>
+  <button onclick="filter('grayscale(1)')">B&W</button>
+  <button onclick="filter('sepia(1)')">Vintage</button>
+  <button onclick="filter('blur(3px)')">Blur</button>
+  <button onclick="filter('contrast(1.6)')">Glitch Look</button>
+  <button onclick="filter('saturate(1.8)')">Vibrant</button>
+  <button onclick="filter('brightness(1.3)')">Glow</button>
+  <button onclick="filter('hue-rotate(90deg)')">Color Shift</button>
+  <button onclick="filter('none')">Reset</button>
+ </div>
+ <p><small>These are preview filters, not yet permanently exported effects.</small></p>
+</div>
+
+<div class="panel tabcontent" id="adjust">
+ <h3>Adjustments</h3>
+ <label>Brightness</label>
+ <input type="range" id="brightness" min="0" max="200" value="100" oninput="adjust()">
+ <label>Contrast</label>
+ <input type="range" id="contrast" min="0" max="200" value="100" oninput="adjust()">
+ <label>Saturation</label>
+ <input type="range" id="saturation" min="0" max="200" value="100" oninput="adjust()">
+ <label>Blur</label>
+ <input type="range" id="blur" min="0" max="10" value="0" oninput="adjust()">
+ <button onclick="resetAdjust()">Reset Adjustments</button>
+</div>
+
+<div class="panel tabcontent" id="chroma">
+ <h3>Chroma Key / Green Screen</h3>
+ <label>Green Screen Intensity</label>
+ <input type="range" id="chromaStrength" min="0" max="100" value="50">
+ <p><small>Chroma Key preview processing will be added in the next development stage. This control is not active yet.</small></p>
+</div>
+
+<div class="panel tabcontent" id="audio">
+ <h3>Audio Controls</h3>
+ <label>Video Volume</label>
+ <input type="range" id="volume" min="0" max="100" value="100" oninput="setVolume()">
+ <label>Add Background Music</label>
+ <input type="file" id="music" accept="audio/*">
+ <audio id="audio" controls style="width:100%;margin-top:12px"></audio>
+ <p><small>Music preview only; audio mixing/export will be added later.</small></p>
+</div>
+
+<div class="panel tabcontent" id="crop">
+ <h3>Preview Size</h3>
+ <select id="ratio" onchange="setRatio()">
+  <option value="contain">Original</option>
+  <option value="1/1">1:1 Square</option>
+  <option value="9/16">9:16 Shorts</option>
+  <option value="16/9">16:9 Landscape</option>
+  <option value="4/5">4:5 Portrait</option>
+ </select>
+ <p><small>Changes preview framing only, not the exported video.</small></p>
+</div>
+
+<div class="panel">
+ <h3>Project Information</h3>
+ <div class="track">🎬 Video Track — Preview</div>
+ <div class="track">🎵 Audio Track — Music Preview</div>
+ <p><small>Multi-track editing, split, transitions, keyframes and final MP4 export are planned for later stages.</small></p>
+</div>
+
+</main>
 
 <script>
-const video = document.getElementById("video");
-const upload = document.getElementById("upload");
+const video=document.getElementById("video");
+const file=document.getElementById("file");
+const timeline=document.getElementById("timeline");
+let videoURL=null;
 
-upload.addEventListener("change", function() {
-  const file = this.files[0];
-
-  if(file) {
-    video.src = URL.createObjectURL(file);
-    document.getElementById("status").innerText =
-      "Video loaded successfully!";
-  }
-});
-
-document.getElementById("speed").onchange =
-function() {
-  video.playbackRate = Number(this.value);
+file.onchange=()=>{
+ const f=file.files[0];
+ if(!f)return;
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoURL=URL.createObjectURL(f);
+ video.src=videoURL;
+ video.load();
+ document.getElementById("status").textContent="Video loaded: "+f.name;
 };
 
-function updateFilters() {
-  const brightness =
-    document.getElementById("brightness").value;
-
-  const contrast =
-    document.getElementById("contrast").value;
-
-  video.style.filter =
-    `brightness(${brightness}%) contrast(${contrast}%)`;
+function playVideo(){video.play()}
+function pauseVideo(){video.pause()}
+function resetVideo(){
+ video.pause();
+ video.currentTime=0;
 }
 
-document.getElementById("brightness")
-.oninput = updateFilters;
+function formatTime(t){
+ if(!Number.isFinite(t))return "00:00";
+ return Math.floor(t/60).toString().padStart(2,"0")+":"+
+ Math.floor(t%60).toString().padStart(2,"0");
+}
 
-document.getElementById("contrast")
-.oninput = updateFilters;
+video.onloadedmetadata=()=>{
+ document.getElementById("duration").textContent=formatTime(video.duration);
+ document.getElementById("trimEnd").value=Math.floor(video.duration);
+};
+
+video.ontimeupdate=()=>{
+ if(video.duration){
+ timeline.value=(video.currentTime/video.duration)*100;
+ document.getElementById("current").textContent=formatTime(video.currentTime);
+ }
+};
+
+timeline.oninput=()=>{
+ if(video.duration)video.currentTime=(timeline.value/100)*video.duration;
+};
+
+function setSpeed(){
+ video.playbackRate=Number(document.getElementById("speedValue").value);
+}
+
+function filter(value){video.style.filter=value}
+
+function adjust(){
+ const b=document.getElementById("brightness").value;
+ const c=document.getElementById("contrast").value;
+ const s=document.getElementById("saturation").value;
+ const bl=document.getElementById("blur").value;
+ video.style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${bl}px)`;
+}
+
+function resetAdjust(){
+ ["brightness","contrast","saturation"].forEach(id=>{
+  document.getElementById(id).value=100;
+ });
+ document.getElementById("blur").value=0;
+ video.style.filter="none";
+}
+
+function setVolume(){
+ video.volume=document.getElementById("volume").value/100;
+}
+
+function setRatio(){
+ video.style.aspectRatio=document.getElementById("ratio").value;
+}
+
+function applyTrim(){
+ const start=Number(document.getElementById("trimStart").value);
+ const end=Number(document.getElementById("trimEnd").value);
+ if(!video.duration)return alert("Upload a video first");
+ if(start<0||end>video.duration||start>=end)
+ return alert("Please enter a valid trim range");
+ video.currentTime=start;
+ video.ontimeupdate=()=>{
+  timeline.value=(video.currentTime/video.duration)*100;
+  document.getElementById("current").textContent=formatTime(video.currentTime);
+  if(video.currentTime>=end)video.pause();
+ };
+ alert("Preview range set. Permanent trimming will be added later.");
+}
+
+function openTab(id,btn){
+ document.querySelectorAll(".tabcontent").forEach(el=>el.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+document.getElementById("music").onchange=function(){
+ const f=this.files[0];
+ if(f){
+ document.getElementById("audio").src=URL.createObjectURL(f);
+ }
+};
 </script>
 
 </body>
