@@ -5,41 +5,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AlimVideoEditz | Creative Studio</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#fff;color:#111}
-header{height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:10}
+header{min-height:75px;display:flex;align-items:center;justify-content:space-between;padding:15px 7%;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:10;flex-wrap:wrap;gap:12px}
 .logo{font-size:21px;font-weight:900;letter-spacing:-1px}
 .logo span{color:#777}
-nav a{color:#222;text-decoration:none;margin-left:22px;font-size:14px;font-weight:600}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:#222;text-decoration:none;font-size:14px;font-weight:600}
+button,.btn{display:inline-block;background:#111;color:white;padding:14px 22px;border:0;text-decoration:none;font-weight:bold;cursor:pointer;border-radius:3px}
 .hero{padding:110px 8% 100px;min-height:570px;display:flex;flex-direction:column;justify-content:center}
-.tag{font-size:12px;letter-spacing:3px;font-weight:bold;color:#777;margin-bottom:25px}
+.tag,.section-tag{font-size:12px;letter-spacing:3px;font-weight:bold;color:#888;margin-bottom:25px}
 .hero h1{font-size:clamp(48px,8vw,90px);line-height:.98;letter-spacing:-5px;max-width:850px}
 .hero h1 span{color:#999}
 .hero p{font-size:18px;color:#666;line-height:1.7;max-width:550px;margin:28px 0}
-.btn{display:inline-block;background:#111;color:white;padding:17px 27px;text-decoration:none;font-weight:bold;width:max-content}
 section{padding:85px 8%}
-.section-tag{font-size:12px;letter-spacing:3px;color:#888;font-weight:bold;margin-bottom:18px}
 h2{font-size:clamp(34px,5vw,55px);letter-spacing:-2px;margin-bottom:22px}
 .intro{color:#666;line-height:1.8;max-width:650px;font-size:17px}
 .tools{background:#f7f7f7}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}
-.tool{background:white;padding:30px 24px;min-height:180px;border:1px solid #eee;transition:.2s}
-.tool:hover{transform:translateY(-5px);border-color:#111}
-.tool small{color:#888;font-weight:bold}
+.grid,.team{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}
+.tool{background:white;padding:30px 24px;min-height:180px;border:1px solid #eee}
 .tool h3{font-size:21px;margin:25px 0 10px}
 .tool p{color:#777;font-size:14px;line-height:1.6}
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px}
 .member{border:1px solid #eee;padding:25px;font-size:18px;font-weight:bold}
 .member span{display:block;color:#999;font-size:12px;margin-top:10px;font-weight:normal}
 .contact{background:#111;color:white}
 .contact p{color:#bbb;line-height:1.8;margin:15px 0 25px}
+#account{display:none;background:#f7f7f7;padding:45px 8%}
+.panel{max-width:450px;margin:auto;background:white;padding:25px;border:1px solid #eee}
+.panel input{width:100%;padding:14px;margin:10px 0;border:1px solid #ddd;font-size:15px}
+.panel button{width:100%;margin-top:12px}
+#message{margin-top:15px;font-size:14px;line-height:1.6}
+#userInfo{margin-top:15px;line-height:2}
 footer{padding:30px 8%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#777;font-size:13px}
 @media(max-width:700px){
-header{padding:0 5%;height:auto;min-height:70px;flex-wrap:wrap;padding-top:15px;padding-bottom:15px}
-nav{width:100%;display:flex;gap:16px;overflow-x:auto;margin-top:15px}
-nav a{margin:0;white-space:nowrap;font-size:13px}
+header{padding:15px 5%}
+nav{gap:13px}
+nav a{font-size:12px}
 .hero{padding:85px 6%;min-height:500px}
 .hero h1{letter-spacing:-3px}
 section{padding:65px 6%}
@@ -57,8 +61,31 @@ footer{padding:25px 6%}
 <a href="#about">About</a>
 <a href="#tools">Our Tools</a>
 <a href="#contact">Contact</a>
+<button id="loginButton" onclick="showAccount()">Login / Signup</button>
 </nav>
 </header>
+
+<section id="account">
+<div class="panel">
+<h2 id="formTitle">Welcome!</h2>
+<p id="formSubtitle">Login or create your account.</p>
+
+<div id="authForm">
+<input id="email" type="email" placeholder="Enter your email">
+<input id="password" type="password" placeholder="Password (minimum 8 characters)">
+<button onclick="login()">Login</button>
+<button onclick="signup()" style="background:#555">Create Account</button>
+</div>
+
+<div id="userInfo" style="display:none">
+<p id="userEmail"></p>
+<h3>My Credits: <span id="credits">Loading...</span></h3>
+<button onclick="logout()">Logout</button>
+</div>
+
+<p id="message"></p>
+</div>
+</section>
 
 <main>
 <div class="hero" id="home">
@@ -95,7 +122,7 @@ footer{padding:25px 6%}
 </div>
 </section>
 
-<section id="contact">
+<section id="contact" class="contact">
 <div class="section-tag">LET'S CONNECT</div>
 <h2>Have an idea?</h2>
 <p>Let's create something amazing together.</p>
@@ -108,6 +135,118 @@ footer{padding:25px 6%}
 <strong>Made by AlimRajput</strong>
 <span>One Team. One Dream. Unlimited Creativity.</span>
 </footer>
+
+<script>
+const SUPABASE_URL = "https://sjssiubtbokwlzvtsbfq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KI6j-SgGM0zfi-Eb-nWS1g_UG-nha6i";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function showAccount(){
+  document.getElementById("account").style.display="block";
+  document.getElementById("account").scrollIntoView({behavior:"smooth"});
+}
+
+function showMessage(message){
+  document.getElementById("message").textContent=message;
+}
+
+async function signup(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  if(!email || password.length<8){
+    showMessage("Enter a valid email and password of at least 8 characters.");
+    return;
+  }
+
+  showMessage("Creating your account...");
+
+  const {data,error}=await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  if(error){
+    showMessage(error.message);
+    return;
+  }
+
+  if(data.session){
+    showMessage("Account created successfully!");
+    await loadUser();
+  }else{
+    showMessage("Signup successful! Please verify your email, then login.");
+  }
+}
+
+async function login(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  showMessage("Logging in...");
+
+  const {data,error}=await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    showMessage(error.message);
+    return;
+  }
+
+  showMessage("Login successful!");
+  await loadUser();
+}
+
+async function loadUser(){
+  const {data:{user}}=await supabaseClient.auth.getUser();
+
+  if(!user) return;
+
+  document.getElementById("authForm").style.display="none";
+  document.getElementById("userInfo").style.display="block";
+  document.getElementById("formTitle").textContent="My Account";
+  document.getElementById("userEmail").textContent="Email: "+user.email;
+  document.getElementById("loginButton").textContent="My Account";
+
+  const {data,error}=await supabaseClient
+    .from("user_credits")
+    .select("credits")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  document.getElementById("credits").textContent=
+    error ? "Unable to load" : data ? data.credits : "Pending";
+}
+
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+
+  if(error){
+    showMessage(error.message);
+    return;
+  }
+
+  document.getElementById("authForm").style.display="block";
+  document.getElementById("userInfo").style.display="none";
+  document.getElementById("formTitle").textContent="Welcome!";
+  document.getElementById("loginButton").textContent="Login / Signup";
+  document.getElementById("email").value="";
+  document.getElementById("password").value="";
+  showMessage("Logged out successfully.");
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(session){
+    setTimeout(loadUser,0);
+  }
+});
+</script>
 
 </body>
 </html>
